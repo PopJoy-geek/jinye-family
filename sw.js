@@ -1,4 +1,4 @@
-const version="9fcf81cc2902bbc0",files=["NOTICES.txt","assets/berry-CvI2tNO8.png","assets/brush-wERnqapb.ttf","assets/coast-12-PHhXOK_l.aac","assets/coast-15-CDG6De9t.aac","assets/coast-18-Bn4CIoS4.aac","assets/coast-22-NzsjM19C.aac","assets/coast-26-CCrqNXHr.aac","assets/coast-7-cUQORBa-.aac","assets/es-BZYgK8jY.js","assets/extras-v7F4IqvB.png","assets/feasts-B-KzRJUd.png","assets/flora-CtxwlCS3.png","assets/hobbies-CJjDh1k5.png","assets/index-CfAtift9.css","assets/index-HYBxbhQJ.js","assets/ink-BQx6EXZN.png","assets/linen-12-11xTLIsY.aac","assets/linen-15-Db0m50fB.aac","assets/linen-18-ClftbQga.aac","assets/linen-22-Bk0QDU2I.aac","assets/linen-26-BZ4WPuM2.aac","assets/linen-7-DA50_GSP.aac","assets/living-B18hI0tv.png","assets/lunar-12-BoAxY1j4.aac","assets/lunar-15-Bc1gUIqf.aac","assets/lunar-18-bV1qNSJi.aac","assets/lunar-22-BKd8odQq.aac","assets/lunar-26-D56TARQw.aac","assets/lunar-7-WnTtw39K.aac","assets/moments-DhWCbDIu.png","assets/mp4-muxer-CR73arlb.js","assets/night-DAaN_L6g.png","assets/objects-Bt8RgIGw.png","assets/pen-BAg7qzZg.ttf","assets/places-DPUg6n2o.png","assets/post-C0dV--nc.png","assets/seasons-DoIuDqu9.png","assets/shore-BNHFTnkV.png","assets/stickers-CmWuiDxz.png","assets/stories-DjsQv289.png","assets/web-Ad4JuKZ9.js","assets/web-DBNhdoVT.js","index.html","jinye-180.png","jinye-192.png","jinye-512.png","manifest.webmanifest"];
+const version="b8dfdacfb4a72001",files=["NOTICES.txt","assets/berry-CvI2tNO8.png","assets/brush-wERnqapb.ttf","assets/coast-12-PHhXOK_l.aac","assets/coast-15-CDG6De9t.aac","assets/coast-18-Bn4CIoS4.aac","assets/coast-22-NzsjM19C.aac","assets/coast-26-CCrqNXHr.aac","assets/coast-7-cUQORBa-.aac","assets/es-BZYgK8jY.js","assets/extras-v7F4IqvB.png","assets/feasts-B-KzRJUd.png","assets/flora-CtxwlCS3.png","assets/hobbies-CJjDh1k5.png","assets/index-CfAtift9.css","assets/index-HYBxbhQJ.js","assets/ink-BQx6EXZN.png","assets/linen-12-11xTLIsY.aac","assets/linen-15-Db0m50fB.aac","assets/linen-18-ClftbQga.aac","assets/linen-22-Bk0QDU2I.aac","assets/linen-26-BZ4WPuM2.aac","assets/linen-7-DA50_GSP.aac","assets/living-B18hI0tv.png","assets/lunar-12-BoAxY1j4.aac","assets/lunar-15-Bc1gUIqf.aac","assets/lunar-18-bV1qNSJi.aac","assets/lunar-22-BKd8odQq.aac","assets/lunar-26-D56TARQw.aac","assets/lunar-7-WnTtw39K.aac","assets/moments-DhWCbDIu.png","assets/mp4-muxer-CR73arlb.js","assets/night-DAaN_L6g.png","assets/objects-Bt8RgIGw.png","assets/pen-BAg7qzZg.ttf","assets/places-DPUg6n2o.png","assets/post-C0dV--nc.png","assets/seasons-DoIuDqu9.png","assets/shore-BNHFTnkV.png","assets/stickers-CmWuiDxz.png","assets/stories-DjsQv289.png","assets/web-Ad4JuKZ9.js","assets/web-DBNhdoVT.js","index.html","jinye-180.png","jinye-192.png","jinye-512.png","manifest.webmanifest"];
 // Build injects a versioned list of public assets. Never cache journal data.
 const root = self.registration.scope;
 const prefix = "jinye-family-" + new URL(root).pathname + "-";
@@ -12,15 +12,13 @@ self.addEventListener("install", (event) =>
       try {
         for (let i = 0; i < files.length; i += 5) {
           await cache.addAll(
-            files
-              .slice(i, i + 5)
-              .map(
-                (f) =>
-                  new Request(new URL(f, root), {
-                    cache: "reload",
-                    redirect: "error",
-                  }),
-              ),
+            files.slice(i, i + 5).map(
+              (f) =>
+                new Request(new URL(f, root), {
+                  cache: "reload",
+                  redirect: "error",
+                }),
+            ),
           );
         }
       } catch (error) {
@@ -44,6 +42,8 @@ self.addEventListener("fetch", (e) => {
   if (e.request.method !== "GET") return;
   const url = new URL(e.request.url);
   if (url.origin !== location.origin) return;
+  // Launcher URLs are versioned for OS icon caches. The offline cache is already versioned.
+  if (/\/jinye-(180|192|512)\.png$/.test(url.pathname)) url.search = "";
   const key =
     e.request.mode === "navigate" &&
     (url.pathname === new URL(root).pathname ||
