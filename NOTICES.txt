@@ -208,7 +208,7 @@ Apache-2.0. Includes Vosk/Kaldi. Worker modified to use CSP-compatible bindings,
 
 
 src/art/CREDITS.txt
-今页 · 离线插画库
+感恩日记 · 离线插画库
 
 水彩和钢笔图集由开发阶段预制，素材说明见 prompts.txt。
 Twemoji graphics © Twitter, Inc and other contributors
